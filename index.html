@@ -1,1307 +1,754 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bailey Masters | Software Developer & Security Engineer</title>
-    <meta name="description" content="Portfolio of Bailey Masters - Software Developer at NIWC Atlantic, MS CS candidate at Georgia Tech (4.0 GPA), Clemson Honors CS graduate (4.0 GPA), Secret Security Clearance holder.">
+    <title>Bailey Masters | Software Developer & M.S. CS Student</title>
+    <meta name="description"
+        content="Portfolio of Bailey Masters, Software Developer at NIWC Atlantic and M.S. CS Student at Georgia Tech. Specializing in secure software development, computing systems, and cybersecurity.">
     <link rel="icon" type="image/png" href="icon.png">
 
-    <!-- Open Graph / Social -->
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://btm12.com/">
-    <meta property="og:title" content="Bailey Masters | Software Developer & Security Engineer">
-    <meta property="og:description" content="Software Developer at NIWC Atlantic | MS CS @ Georgia Tech (4.0 GPA) | Secret Security Clearance | Secure Systems & Cybersecurity.">
+    <meta property="og:title" content="Bailey Masters | Software Developer & M.S. CS Student">
+    <meta property="og:description"
+        content="Portfolio of Bailey Masters, Software Developer at NIWC Atlantic and M.S. CS Student at Georgia Tech. Specializing in secure software development, computing systems, and cybersecurity.">
     <meta property="og:image" content="https://btm12.com/preview.png">
 
-    <!-- Fonts: Syne (Editorial Header), Plus Jakarta Sans (Body), JetBrains Mono (Code/Terminal) -->
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://btm12.com/">
+    <meta property="twitter:title" content="Bailey Masters | Software Developer & M.S. CS Student">
+    <meta property="twitter:description"
+        content="Portfolio of Bailey Masters, Software Developer at NIWC Atlantic and M.S. CS Student at Georgia Tech. Specializing in secure software development, computing systems, and cybersecurity.">
+    <meta property="twitter:image" content="https://btm12.com/preview.png">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Syne', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         cyber: {
-                            black: '#07080c',
-                            dark: '#0e1017',
-                            card: '#141722',
-                            border: '#23283b',
-                            accent: '#3b82f6',
-                            cyan: '#06b6d4',
-                            emerald: '#10b981',
-                            amber: '#f59e0b',
-                            purple: '#8b5cf6',
-                            text: '#f1f5f9',
-                            muted: '#94a3b8',
+                            dark: '#0a0a0a',
+                            gray: '#1a1a1a',
+                            accent: '#3b82f6', // Blue
+                            accent2: '#10b981', // Emerald
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
                         }
                     },
-                    boxShadow: {
-                        'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.4)',
-                        'glow-blue': '0 0 25px -5px rgba(59, 130, 246, 0.4)',
-                        'glow-purple': '0 0 25px -5px rgba(139, 92, 246, 0.4)',
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
                     }
                 }
             }
         }
     </script>
 
-    <!-- Libraries: Three.js, Lucide Icons, GSAP & ScrollTrigger -->
+    <!-- Libraries -->
     <script src="https://unpkg.com/three@0.132.2/build/three.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/gsap@3.11.4/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3.11.4/dist/ScrollTrigger.min.js"></script>
 
     <style>
-        :root {
-            color-scheme: dark;
-        }
-
         body {
-            background-color: #07080c;
-            color: #f1f5f9;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
             overflow-x: hidden;
-            cursor: default;
         }
 
-        /* Glassmorphism utility */
-        .glass-panel {
-            background: rgba(14, 16, 23, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .glass-panel-hover {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-panel-hover:hover {
-            transform: translateY(-4px);
-            border-color: rgba(6, 182, 212, 0.4);
-            box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.15);
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Ambient Glow & Canvas */
-        #canvas-container {
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+        }
+
+        .canvas-container {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             z-index: -1;
+            opacity: 0.6;
             pointer-events: none;
-            opacity: 0.7;
-        }
-
-        /* Dynamic Custom Cursor Ring */
-        #custom-cursor {
-            pointer-events: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 32px;
-            height: 32px;
-            border: 1.5px solid rgba(6, 182, 212, 0.6);
-            border-radius: 50%;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
-            display: none;
-        }
-        #custom-cursor-dot {
-            pointer-events: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 6px;
-            height: 6px;
-            background-color: #06b6d4;
-            border-radius: 50%;
-            z-index: 10000;
-            transform: translate(-50%, -50%);
-            display: none;
-        }
-        @media (pointer: fine) {
-            #custom-cursor, #custom-cursor-dot { display: block; }
-        }
-
-        /* Typography Gradients */
-        .text-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-gradient-cyan {
-            background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 50%, #10b981 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-gradient-purple {
-            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #ec4899 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
-            background: #07080c;
+            background: #0a0a0a;
         }
+
         ::-webkit-scrollbar-thumb {
-            background: #1e293b;
+            background: #333;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
+            background: #555;
         }
 
-        /* Badge Glow Animations */
-        @keyframes pulse-cyan {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
-        }
-        .pulse-badge {
-            animation: pulse-cyan 2.5s infinite;
-        }
-
-        /* Terminal Prompt Cursor */
-        .terminal-cursor {
-            display: inline-block;
-            width: 8px;
-            height: 16px;
-            background-color: #06b6d4;
-            animation: blink 1s infinite;
-            vertical-align: middle;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <!-- WebGL Background Canvas -->
-    <div id="canvas-container"></div>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- Custom Cursor elements -->
-    <div id="custom-cursor"></div>
-    <div id="custom-cursor-dot"></div>
+    <!-- Background -->
+    <div id="canvas-container" class="canvas-container"></div>
 
-    <!-- Scroll Progress Indicator -->
-    <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 z-50 transition-all duration-150" id="scroll-progress" style="width: 0%;"></div>
-
-    <!-- Top Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-4 px-6 md:px-12" id="navbar">
-        <div class="max-w-7xl mx-auto flex items-center justify-between glass-panel px-6 py-3 rounded-full shadow-2xl">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <span class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></span>
-                <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-                    BAILEY<span class="text-cyan-400">.</span>MASTERS
-                </span>
-            </a>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-8 font-mono text-xs tracking-wider text-slate-400">
-                <a href="#about" class="hover:text-cyan-400 transition-colors relative py-1 hover-link">// ABOUT</a>
-                <a href="#experience" class="hover:text-cyan-400 transition-colors relative py-1 hover-link">// EXPERIENCE</a>
-                <a href="#education" class="hover:text-cyan-400 transition-colors relative py-1 hover-link">// EDUCATION</a>
-                <a href="#projects" class="hover:text-cyan-400 transition-colors relative py-1 hover-link">// PROJECTS</a>
-                <a href="#skills" class="hover:text-cyan-400 transition-colors relative py-1 hover-link">// SKILLS</a>
-            </nav>
-
-            <!-- Actions & Modal Controls -->
-            <div class="flex items-center gap-3">
-                <button onclick="toggleTerminalModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 font-mono text-xs text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-500/50 transition-all" title="Open Interactive Terminal">
-                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">CLI</span>
-                </button>
-                <a href="resume.pdf" target="_blank" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 font-sans font-semibold text-xs text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-105 transition-all">
-                    RESUME.pdf
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="font-mono text-xl font-bold tracking-tighter hover:text-blue-400 transition-colors">
+                    BAILEY<span class="text-blue-500">/</span>MASTERS
                 </a>
-            </div>
-        </div>
-    </header>
 
-    <!-- MAIN CONTENT WRAPPER -->
-    <main class="relative z-10 pt-28">
-
-        <!-- HERO SECTION -->
-        <section class="min-h-[90vh] flex items-center justify-center relative px-6 lg:px-12 overflow-hidden py-12">
-            <div class="max-w-6xl mx-auto w-full">
-                <!-- Status Badges Row -->
-                <div class="flex flex-wrap items-center gap-3 mb-8 hero-anim">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold pulse-badge">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        SECRET CLEARANCE (U.S. DoD)
-                    </span>
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                        NIWC Atlantic Developer
-                    </span>
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs">
-                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-                        Georgia Tech MS CS (GPA 4.0)
-                    </span>
+                <div class="hidden md:flex items-center space-x-8 font-mono text-sm">
+                    <a href="#about" class="text-cyber-muted hover:text-white transition-colors">_ABOUT</a>
+                    <a href="#experience" class="text-cyber-muted hover:text-white transition-colors">_EXPERIENCE</a>
+                    <a href="#education" class="text-cyber-muted hover:text-white transition-colors">_EDUCATION</a>
+                    <a href="#projects" class="text-cyber-muted hover:text-white transition-colors">_PROJECTS</a>
+                    <a href="#skills" class="text-cyber-muted hover:text-white transition-colors">_SKILLS</a>
                 </div>
 
-                <!-- Main Hero Header -->
-                <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-6 leading-[1.05] hero-anim">
-                    Building <span class="text-gradient-cyan">Secure Systems</span> & Advanced Cyber Defense.
+                <div class="flex items-center space-x-4">
+                    <a href="https://github.com/baileym12" target="_blank"
+                        class="text-cyber-muted hover:text-white transition-colors">
+                        <i data-feather="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/baileym12" target="_blank"
+                        class="text-cyber-muted hover:text-white transition-colors">
+                        <i data-feather="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="resume.pdf" target="_blank"
+                        class="px-4 py-2 text-sm font-mono border border-blue-500/50 text-blue-400 rounded hover:bg-blue-500/10 transition-colors">
+                        RESUME.pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-16 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <p class="font-mono text-blue-400 mb-4 opacity-0 animate-slide-up" style="animation-delay: 0.1s">Hello,
+                    I'm</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight opacity-0 animate-slide-up"
+                    style="animation-delay: 0.2s">
+                    Bailey Masters.
                 </h1>
-
-                <!-- Subtitle / Tagline -->
-                <p class="text-lg sm:text-xl md:text-2xl text-slate-400 max-w-3xl mb-10 leading-relaxed font-light hero-anim">
-                    Software Developer at <strong class="text-white font-semibold">Naval Information Warfare Center Atlantic</strong> and Computer Science graduate student at <strong class="text-cyan-400 font-semibold">Georgia Tech</strong>. Specializing in software assurance, embedded security, AI code migration pipelines, and critical defense infrastructure.
-                </p>
-
-                <!-- Hero CTA Buttons -->
-                <div class="flex flex-wrap items-center gap-4 hero-anim">
-                    <a href="#experience" class="px-8 py-4 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 shadow-glow-cyan transition-all flex items-center gap-2 group">
-                        <span>Explore Experience</span>
-                        <i data-lucide="arrow-down-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform"></i>
-                    </a>
-                    <button onclick="toggleTerminalModal()" class="px-8 py-4 rounded-xl glass-panel font-mono text-sm text-cyan-300 hover:text-white hover:bg-slate-800/80 hover:border-cyan-500/50 transition-all flex items-center gap-2">
-                        <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
-                        <span>Launch Interactive CLI</span>
-                    </button>
-                    <a href="#contact" class="px-8 py-4 rounded-xl border border-slate-800 text-slate-300 font-medium text-sm hover:bg-slate-900 hover:text-white transition-all">
-                        Get In Touch
-                    </a>
-                </div>
-
-                <!-- Highlight Stat Cards -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-12 border-t border-slate-800/60 hero-anim">
-                    <div class="glass-panel p-5 rounded-2xl border-slate-800/80">
-                        <div class="font-display text-3xl md:text-4xl font-extrabold text-cyan-400 mb-1">4.0</div>
-                        <div class="font-mono text-xs text-slate-400">GPA (Georgia Tech & Clemson)</div>
-                    </div>
-                    <div class="glass-panel p-5 rounded-2xl border-slate-800/80">
-                        <div class="font-display text-3xl md:text-4xl font-extrabold text-emerald-400 mb-1">SECRET</div>
-                        <div class="font-mono text-xs text-slate-400">Department of Defense Clearance</div>
-                    </div>
-                    <div class="glass-panel p-5 rounded-2xl border-slate-800/80">
-                        <div class="font-display text-3xl md:text-4xl font-extrabold text-purple-400 mb-1">5+</div>
-                        <div class="font-mono text-xs text-slate-400">Engineering & Research Roles</div>
-                    </div>
-                    <div class="glass-panel p-5 rounded-2xl border-slate-800/80">
-                        <div class="font-display text-3xl md:text-4xl font-extrabold text-blue-400 mb-1">NIWC</div>
-                        <div class="font-mono text-xs text-slate-400">Warfare Center Developer</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section id="about" class="py-24 px-6 lg:px-12 relative border-t border-slate-900">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-center gap-3 mb-12">
-                    <span class="font-mono text-xs text-cyan-400 tracking-widest">// 01. ABOUT ME</span>
-                    <div class="h-px bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-6">
-                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-                            Engineered for Precision. <br>Dedicated to <span class="text-gradient-cyan">Cyber Resilience</span>.
-                        </h2>
-                        <p class="text-slate-300 leading-relaxed text-base md:text-lg">
-                            I am a <strong class="text-white">Software Developer at Naval Information Warfare Center (NIWC) Atlantic</strong> in Charleston, SC, and a Master's student in Computer Science at <strong class="text-white">Georgia Institute of Technology</strong> (Computing Systems specialization, 4.0 GPA). I graduated with Honors from <strong class="text-white">Clemson University</strong> with a B.S. in Computer Science and Minor in Cybersecurity (4.0 GPA).
-                        </p>
-                        <p class="text-slate-400 leading-relaxed text-base">
-                            My work spans full-lifecycle software development, secure embedded protocols (SOME/IP C implementations for Zonal Testbeds), multi-agent LLM code migration pipelines for automotive industry leaders like Michelin, and DoD software assurance.
-                        </p>
-
-                        <!-- Key Pillars Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                            <div class="p-4 rounded-xl glass-panel flex gap-4 items-start">
-                                <div class="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400">
-                                    <i data-lucide="shield" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Software Assurance</h4>
-                                    <p class="text-xs text-slate-400 mt-1">Full lifecycle secure coding & defense software hardening.</p>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-xl glass-panel flex gap-4 items-start">
-                                <div class="p-2.5 rounded-lg bg-purple-500/10 text-purple-400">
-                                    <i data-lucide="cpu" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Embedded & Automotive</h4>
-                                    <p class="text-xs text-slate-400 mt-1">Embedded C, SOME/IP protocol & Zonal Architecture Testbeds.</p>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-xl glass-panel flex gap-4 items-start">
-                                <div class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400">
-                                    <i data-lucide="bot" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">AI Agent Pipelines</h4>
-                                    <p class="text-xs text-slate-400 mt-1">Multi-agent LLM migration systems (COBOL to Java with AWS).</p>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-xl glass-panel flex gap-4 items-start">
-                                <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
-                                    <i data-lucide="activity" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Threat Detection</h4>
-                                    <p class="text-xs text-slate-400 mt-1">Wazuh SIEM, Suricata IDS, Sysmon & NIST frameworks.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Terminal Card Graphics -->
-                    <div class="lg:col-span-5">
-                        <div class="glass-panel p-6 rounded-2xl border border-slate-800 shadow-2xl relative group">
-                            <!-- Terminal Header Bar -->
-                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-                                    <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
-                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
-                                </div>
-                                <span class="font-mono text-xs text-slate-500">profile_spec.json</span>
-                                <i data-lucide="terminal" class="w-4 h-4 text-slate-500"></i>
-                            </div>
-
-                            <!-- Terminal Content Code snippet -->
-                            <div class="font-mono text-xs space-y-2 text-slate-300">
-                                <div class="text-cyan-400">$ whoami --verbose</div>
-                                <div class="pl-3 text-slate-400">{</div>
-                                <div class="pl-6"><span class="text-cyan-300">"name"</span>: <span class="text-emerald-300">"Bailey Masters"</span>,</div>
-                                <div class="pl-6"><span class="text-cyan-300">"clearance"</span>: <span class="text-emerald-300">"Secret Security Clearance"</span>,</div>
-                                <div class="pl-6"><span class="text-cyan-300">"current_role"</span>: <span class="text-emerald-300">"Software Developer @ NIWC Atlantic"</span>,</div>
-                                <div class="pl-6"><span class="text-cyan-300">"education"</span>: {</div>
-                                <div class="pl-9"><span class="text-cyan-300">"grad_school"</span>: <span class="text-emerald-300">"Georgia Tech (MS CS, 4.0 GPA)"</span>,</div>
-                                <div class="pl-9"><span class="text-cyan-300">"undergrad"</span>: <span class="text-emerald-300">"Clemson Honors (BS CS, 4.0 GPA)"</span></div>
-                                <div class="pl-6">},</div>
-                                <div class="pl-6"><span class="text-cyan-300">"core_focus"</span>: [</div>
-                                <div class="pl-9"><span class="text-emerald-300">"Software Assurance"</span>,</div>
-                                <div class="pl-9"><span class="text-emerald-300">"Embedded & Automotive Security"</span>,</div>
-                                <div class="pl-9"><span class="text-emerald-300">"Cybersecurity Frameworks"</span></div>
-                                <div class="pl-6">]</div>
-                                <div class="pl-3 text-slate-400">}</div>
-                                <div class="text-cyan-400 pt-2">$ status: <span class="text-emerald-400">OPERATIONAL <span class="terminal-cursor"></span></span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPERIENCE SECTION -->
-        <section id="experience" class="py-24 px-6 lg:px-12 relative border-t border-slate-900 bg-slate-950/40">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-center gap-3 mb-12">
-                    <span class="font-mono text-xs text-cyan-400 tracking-widest">// 02. WORK EXPERIENCE</span>
-                    <div class="h-px bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="space-y-8">
-
-                    <!-- Role 1: NIWC Atlantic -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl relative overflow-hidden group border-l-4 border-l-cyan-400">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <div class="flex items-center gap-3 mb-1">
-                                    <h3 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">Software Developer</h3>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold tracking-wider">CURRENT</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold tracking-wider">SECRET CLEARANCE</span>
-                                </div>
-                                <div class="text-slate-400 font-medium text-base flex items-center gap-2">
-                                    <i data-lucide="building-2" class="w-4 h-4 text-cyan-400"></i>
-                                    <span>Naval Information Warfare Center (NIWC) Atlantic</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400 text-sm">Charleston, SC</span>
-                                </div>
-                            </div>
-                            <span class="font-mono text-xs text-cyan-400 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 self-start md:self-auto">
-                                June 2026 – Present
-                            </span>
-                        </div>
-                        <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-cyan-400 mt-1">▹</span>
-                                <span>Engineered and sustained robust software throughout the full development lifecycle, applying scientific methods, software assurance, and secure coding best practices.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-cyan-400 mt-1">▹</span>
-                                <span>Authored and evaluated technical documentation, driving the development of requirement, configuration, and engineering support plans.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-cyan-400 mt-1">▹</span>
-                                <span>Collaborated as a core technical team member, executing end-to-end software engineering projects and maintaining clear communication with internal and external stakeholders to deliver effective technical solutions.</span>
-                            </li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 font-mono text-xs">
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">Software Assurance</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">Secure Coding</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">DoD Systems</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">Technical Architecture</span>
-                        </div>
-                    </div>
-
-                    <!-- Role 2: TigerSec Laboratory -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl relative overflow-hidden group border-l-4 border-l-purple-500">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">Automotive Security Undergraduate Research Assistant</h3>
-                                <div class="text-slate-400 font-medium text-base flex items-center gap-2 mt-1">
-                                    <i data-lucide="flask-conical" class="w-4 h-4 text-purple-400"></i>
-                                    <span>TigerSec Laboratory (Clemson University)</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400 text-sm">Clemson, SC</span>
-                                </div>
-                            </div>
-                            <span class="font-mono text-xs text-purple-300 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 self-start md:self-auto">
-                                Aug 2025 – Dec 2025
-                            </span>
-                        </div>
-                        <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-purple-400 mt-1">▹</span>
-                                <span>Modified, reviewed, and validated embedded C code implementing automotive communication protocols to ensure reliable ECU functionality and system performance.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-purple-400 mt-1">▹</span>
-                                <span>Developed a custom C implementation of the SOME/IP network protocol for the Zonal Architecture Testbed (ZAT), adapted from the Python <code class="text-purple-300 font-mono">someipy</code> library for embedded use.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-purple-400 mt-1">▹</span>
-                                <span>Assisted in developing a React-based front-end dashboard that enables real-time interaction and visualization of ZAT network traffic and test results via RESTful APIs.</span>
-                            </li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 font-mono text-xs">
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-purple-300 border border-slate-800">Embedded C</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-purple-300 border border-slate-800">SOME/IP Protocol</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-purple-300 border border-slate-800">React</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-purple-300 border border-slate-800">RESTful APIs</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-purple-300 border border-slate-800">Automotive Security</span>
-                        </div>
-                    </div>
-
-                    <!-- Role 3: Michelin Capstone -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl relative overflow-hidden group border-l-4 border-l-blue-500">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">Software Engineering Capstone Intern</h3>
-                                <div class="text-slate-400 font-medium text-base flex items-center gap-2 mt-1">
-                                    <i data-lucide="cpu" class="w-4 h-4 text-blue-400"></i>
-                                    <span>Michelin</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400 text-sm">Greenville, SC</span>
-                                </div>
-                            </div>
-                            <span class="font-mono text-xs text-blue-400 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 self-start md:self-auto">
-                                Aug 2025 – Dec 2025
-                            </span>
-                        </div>
-                        <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-blue-400 mt-1">▹</span>
-                                <span>Engineered custom code migration pipeline to convert COBOL to Java using multiple LLM-powered backend agents, benchmarking AWS Transform for cost, accuracy, and automation improvements.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-blue-400 mt-1">▹</span>
-                                <span>Collaborated with Michelin engineers to align migration tooling with real-world automotive software needs, presenting findings at weekly reviews.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-blue-400 mt-1">▹</span>
-                                <span>Implemented React frontend pages and connected them to the FastAPI backend through RESTful endpoints enabling real-time communication between the user interface and AI agents.</span>
-                            </li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 font-mono text-xs">
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-blue-300 border border-slate-800">Java & COBOL</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-blue-300 border border-slate-800">LLM Multi-Agent</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-blue-300 border border-slate-800">FastAPI</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-blue-300 border border-slate-800">React</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-blue-300 border border-slate-800">AWS Transform</span>
-                        </div>
-                    </div>
-
-                    <!-- Role 4: Pharmaceutical Associates -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl relative overflow-hidden group border-l-4 border-l-emerald-500">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">Cybersecurity Intern</h3>
-                                <div class="text-slate-400 font-medium text-base flex items-center gap-2 mt-1">
-                                    <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
-                                    <span>Pharmaceutical Associates Inc.</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400 text-sm">Greenville, SC</span>
-                                </div>
-                            </div>
-                            <span class="font-mono text-xs text-emerald-400 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 self-start md:self-auto">
-                                June 2025 – Aug 2025
-                            </span>
-                        </div>
-                        <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400 mt-1">▹</span>
-                                <span>Enhanced cybersecurity posture by monitoring SIEM alerts, documenting incident response procedures, and maintaining an accurate IT asset inventory for risk assessment and audit readiness.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400 mt-1">▹</span>
-                                <span>Developed comprehensive cybersecurity policies and procedures by leveraging NIST frameworks (CSF, SP 800-53) to align organizational security practices with industry standards.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400 mt-1">▹</span>
-                                <span>Performed infrastructure maintenance, including patch management, vulnerability remediation, and automated data backups, ensuring system integrity and compliance with security best practices.</span>
-                            </li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 font-mono text-xs">
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-emerald-300 border border-slate-800">SIEM Alerting</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-emerald-300 border border-slate-800">NIST CSF & SP 800-53</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-emerald-300 border border-slate-800">Patch Management</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-emerald-300 border border-slate-800">Asset Audit Readiness</span>
-                        </div>
-                    </div>
-
-                    <!-- Role 5: Clemson TA -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl relative overflow-hidden group border-l-4 border-l-amber-500">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <h3 class="font-display text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Software Development Teaching Assistant</h3>
-                                <div class="text-slate-400 font-medium text-base flex items-center gap-2 mt-1">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
-                                    <span>Clemson University</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400 text-sm">Clemson, SC</span>
-                                </div>
-                            </div>
-                            <span class="font-mono text-xs text-amber-400 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 self-start md:self-auto">
-                                Jan 2025 – Aug 2025
-                            </span>
-                        </div>
-                        <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mb-6">
-                            <li class="flex items-start gap-3">
-                                <span class="text-amber-400 mt-1">▹</span>
-                                <span>Facilitated weekly office hours and provided one-on-one support to 100+ students, improving their understanding of Java programming concepts, debugging techniques, and IDE usage.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-amber-400 mt-1">▹</span>
-                                <span>Evaluated 30+ team-based Java projects assessing industry best practices, SOLID principles, JUnit test coverage, and Git collaboration workflows.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-amber-400 mt-1">▹</span>
-                                <span>Provided actionable feedback on design patterns and anti-patterns, increasing code reuse in subsequent projects.</span>
-                            </li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 font-mono text-xs">
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-800">Java</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-800">SOLID Principles</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-800">JUnit Testing</span>
-                            <span class="px-3 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-800">Git Workflows</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- EDUCATION SECTION -->
-        <section id="education" class="py-24 px-6 lg:px-12 relative border-t border-slate-900">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-center gap-3 mb-12">
-                    <span class="font-mono text-xs text-cyan-400 tracking-widest">// 03. ACADEMICS & CREDENTIALS</span>
-                    <div class="h-px bg-slate-800 flex-grow"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-                    <!-- Georgia Tech -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl border border-slate-800/80 relative overflow-hidden group">
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="p-3.5 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                                <i data-lucide="graduation-cap" class="w-8 h-8"></i>
-                            </div>
-                            <span class="font-mono text-xs text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30">
-                                Expected 2029
-                            </span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">Georgia Institute of Technology</h3>
-                        <p class="text-cyan-300 font-semibold text-sm mb-4">Master of Science in Computer Science</p>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Specialization in <strong class="text-slate-200">Computing Systems</strong>. Focusing on advanced operating systems, distributed architectures, high-performance computing, and system reliability.
-                        </p>
-                        <div class="flex items-center justify-between pt-4 border-t border-slate-800/80">
-                            <span class="font-mono text-xs text-slate-400">GRADE POINT AVERAGE</span>
-                            <span class="font-display text-xl font-extrabold text-cyan-400">4.0 / 4.0</span>
-                        </div>
-                    </div>
-
-                    <!-- Clemson Honors -->
-                    <div class="glass-panel glass-panel-hover p-8 rounded-3xl border border-slate-800/80 relative overflow-hidden group">
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="p-3.5 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                <i data-lucide="award" class="w-8 h-8"></i>
-                            </div>
-                            <span class="font-mono text-xs text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30">
-                                Graduated May 2026
-                            </span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white mb-1 group-hover:text-amber-400 transition-colors">Clemson University Honors College</h3>
-                        <p class="text-amber-300 font-semibold text-sm mb-4">Bachelor of Science in Computer Science, Minor in Cybersecurity</p>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Honors College graduate with a focus on computer systems, cryptography, network defense, and embedded hardware security.
-                        </p>
-                        <div class="flex items-center justify-between pt-4 border-t border-slate-800/80">
-                            <span class="font-mono text-xs text-slate-400">GRADE POINT AVERAGE</span>
-                            <span class="font-display text-xl font-extrabold text-amber-400">4.0 / 4.0</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- FEATURED PROJECTS SECTION -->
-        <section id="projects" class="py-24 px-6 lg:px-12 relative border-t border-slate-900 bg-slate-950/40">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-center justify-between mb-12">
-                    <div class="flex items-center gap-3 w-full">
-                        <span class="font-mono text-xs text-cyan-400 tracking-widest">// 04. FEATURED ENGINEERING PROJECTS</span>
-                        <div class="h-px bg-slate-800 flex-grow"></div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Project 1: Threat Detection Lab -->
-                    <div class="glass-panel glass-panel-hover p-7 rounded-3xl flex flex-col justify-between group">
-                        <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400">
-                                    <i data-lucide="shield" class="w-6 h-6"></i>
-                                </div>
-                                <a href="https://github.com/baileym12/threat-detection-lab" target="_blank" class="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded-lg transition-colors">
-                                    <i data-lucide="github" class="w-5 h-5"></i>
-                                </a>
-                            </div>
-                            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Threat Detection Lab & SOC</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Integrated SOC environment combining Wazuh SIEM, Suricata IDS, and Sysmon telemetry for attack vector analysis and threat detection engineering.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 font-mono text-[11px] text-cyan-300 pt-4 border-t border-slate-800/80">
-                            <span>Wazuh</span> • <span>Suricata</span> • <span>Sysmon</span> • <span>Kali Linux</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: SOME/IP Automotive Protocol -->
-                    <div class="glass-panel glass-panel-hover p-7 rounded-3xl flex flex-col justify-between group">
-                        <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="p-3 rounded-2xl bg-purple-500/10 text-purple-400">
-                                    <i data-lucide="cpu" class="w-6 h-6"></i>
-                                </div>
-                                <a href="https://github.com/baileym12" target="_blank" class="p-2 text-slate-400 hover:text-purple-400 hover:bg-slate-800 rounded-lg transition-colors">
-                                    <i data-lucide="github" class="w-5 h-5"></i>
-                                </a>
-                            </div>
-                            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">ZAT SOME/IP Automotive Protocol</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Embedded C implementation of the SOME/IP protocol adapted from Python <code class="text-purple-300">someipy</code> for Clemson's Zonal Architecture Testbed with real-time React dashboard.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 font-mono text-[11px] text-purple-300 pt-4 border-t border-slate-800/80">
-                            <span>Embedded C</span> • <span>SOME/IP</span> • <span>React</span> • <span>REST APIs</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: COBOL-to-Java Migration Pipeline -->
-                    <div class="glass-panel glass-panel-hover p-7 rounded-3xl flex flex-col justify-between group">
-                        <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="p-3 rounded-2xl bg-blue-500/10 text-blue-400">
-                                    <i data-lucide="bot" class="w-6 h-6"></i>
-                                </div>
-                                <a href="https://linkedin.com/in/baileym12" target="_blank" class="p-2 text-slate-400 hover:text-blue-400 hover:bg-slate-800 rounded-lg transition-colors">
-                                    <i data-lucide="external-link" class="w-5 h-5"></i>
-                                </a>
-                            </div>
-                            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">COBOL to Java AI Migration Pipeline</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                LLM-powered multi-agent pipeline engineered with Michelin. Converts legacy automotive codebases to modular Java while benchmarking AWS Transform.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 font-mono text-[11px] text-blue-300 pt-4 border-t border-slate-800/80">
-                            <span>FastAPI</span> • <span>React</span> • <span>LLM Agents</span> • <span>AWS Transform</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: Corporate Attack Lab -->
-                    <div class="glass-panel glass-panel-hover p-7 rounded-3xl flex flex-col justify-between group">
-                        <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400">
-                                    <i data-lucide="server" class="w-6 h-6"></i>
-                                </div>
-                                <a href="https://github.com/baileym12/corporate-attack-lab" target="_blank" class="p-2 text-slate-400 hover:text-emerald-400 hover:bg-slate-800 rounded-lg transition-colors">
-                                    <i data-lucide="github" class="w-5 h-5"></i>
-                                </a>
-                            </div>
-                            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Corporate Attack Lab & CTF</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Enterprise scenario capturing multi-stage intrusions including Active Directory exploits, privilege escalation, credential dumping, and binary analysis.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 font-mono text-[11px] text-emerald-300 pt-4 border-t border-slate-800/80">
-                            <span>Penetration Testing</span> • <span>Active Directory</span> • <span>Binary Analysis</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 5: Python Credential Vault -->
-                    <div class="glass-panel glass-panel-hover p-7 rounded-3xl flex flex-col justify-between group md:col-span-2 lg:col-span-2">
-                        <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="p-3 rounded-2xl bg-amber-500/10 text-amber-400">
-                                    <i data-lucide="key-round" class="w-6 h-6"></i>
-                                </div>
-                                <a href="https://github.com/baileym12/python-credential-manager" target="_blank" class="p-2 text-slate-400 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors">
-                                    <i data-lucide="github" class="w-5 h-5"></i>
-                                </a>
-                            </div>
-                            <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Python AES Credential Vault & Rotator</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Secure CLI vault for API credentials with AES-256 encryption. Features secret rotation policies, compliance audit logging, and NIST-aligned environment segmentation.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 font-mono text-[11px] text-amber-300 pt-4 border-t border-slate-800/80">
-                            <span>Python</span> • <span>AES Encryption</span> • <span>Security Compliance</span> • <span>CLI Architecture</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS MATRIX SECTION -->
-        <section id="skills" class="py-24 px-6 lg:px-12 relative border-t border-slate-900">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-center gap-3 mb-12">
-                    <span class="font-mono text-xs text-cyan-400 tracking-widest">// 05. TECHNICAL SKILL MATRIX</span>
-                    <div class="h-px bg-slate-800 flex-grow"></div>
-                </div>
-
-                <!-- Skill Filter Tabs -->
-                <div class="flex flex-wrap items-center gap-2 mb-10" id="skill-tabs">
-                    <button onclick="filterSkills('all')" class="skill-tab active px-4 py-2 rounded-xl font-mono text-xs bg-cyan-500 text-slate-950 font-bold transition-all">ALL</button>
-                    <button onclick="filterSkills('languages')" class="skill-tab px-4 py-2 rounded-xl font-mono text-xs glass-panel text-slate-300 hover:text-white transition-all">LANGUAGES</button>
-                    <button onclick="filterSkills('security')" class="skill-tab px-4 py-2 rounded-xl font-mono text-xs glass-panel text-slate-300 hover:text-white transition-all">CYBERSECURITY</button>
-                    <button onclick="filterSkills('devops')" class="skill-tab px-4 py-2 rounded-xl font-mono text-xs glass-panel text-slate-300 hover:text-white transition-all">DEV & DEVOPS</button>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="skill-grid">
-                    <!-- Languages -->
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Python</span>
-                    </div>
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">C / C++</span>
-                    </div>
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Java</span>
-                    </div>
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Bash</span>
-                    </div>
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">SQL</span>
-                    </div>
-                    <div class="skill-card languages glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                        <span class="font-mono text-sm text-slate-200">PowerShell</span>
-                    </div>
-
-                    <!-- Cybersecurity -->
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Splunk</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Elastic Stack</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Wireshark</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Nmap</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Burp Suite</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Metasploit</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Nessus</span>
-                    </div>
-                    <div class="skill-card security glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Snort / Scapy</span>
-                    </div>
-
-                    <!-- DevOps & Web -->
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">FastAPI / Flask</span>
-                    </div>
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">React</span>
-                    </div>
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Spring Boot</span>
-                    </div>
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Docker / Podman</span>
-                    </div>
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">Kubernetes</span>
-                    </div>
-                    <div class="skill-card devops glass-panel p-4 rounded-2xl flex items-center gap-3 border-slate-800/80">
-                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                        <span class="font-mono text-sm text-slate-200">AWS</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="py-28 px-6 lg:px-12 relative border-t border-slate-900 bg-slate-950/60 text-center">
-            <div class="max-w-3xl mx-auto">
-                <span class="font-mono text-xs text-cyan-400 tracking-widest block mb-3">// 06. INITIATE CONTACT</span>
-                <h2 class="font-display text-4xl sm:text-5xl font-black text-white mb-6 tracking-tight">
-                    Let's Build & Secure Together.
+                <h2 class="text-4xl md:text-6xl font-bold text-cyber-muted mb-6 tracking-tight opacity-0 animate-slide-up"
+                    style="animation-delay: 0.3s">
+                    I build <span class="gradient-text">secure systems</span>.
                 </h2>
-                <p class="text-slate-400 text-lg leading-relaxed mb-10">
-                    Open for discussions regarding software engineering, cybersecurity research, and DoD/defense collaboration. Feel free to reach out via email or connect on LinkedIn.
+                <p class="text-xl text-cyber-muted max-w-2xl mb-6 leading-relaxed opacity-0 animate-slide-up"
+                    style="animation-delay: 0.4s">
+                    Software Developer at Naval Information Warfare Center Atlantic.<br>
+                    M.S. Computer Science Student at Georgia Tech · B.S. CS Honors from Clemson.
                 </p>
-
-                <!-- Copy Email Action Box -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                    <a href="mailto:bailey.masters13@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-sm text-slate-950 hover:shadow-glow-cyan transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="mail" class="w-4 h-4"></i>
-                        <span>Send Direct Email</span>
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono rounded-full mb-8 opacity-0 animate-slide-up" style="animation-delay: 0.45s">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>U.S. Government Secret Clearance</span>
+                </div>
+                <div class="flex flex-wrap gap-4 opacity-0 animate-slide-up" style="animation-delay: 0.5s">
+                    <a href="#projects"
+                        class="px-8 py-3 bg-blue-600 text-white rounded font-medium hover:bg-blue-700 transition-colors shadow-lg shadow-blue-900/20">
+                        View Projects
                     </a>
-                    <button onclick="copyEmailToClipboard()" class="w-full sm:w-auto px-6 py-4 rounded-2xl glass-panel font-mono text-xs text-cyan-300 hover:text-white hover:border-cyan-500/50 transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i>
-                        <span id="copy-email-btn-text">bailey.masters13@gmail.com</span>
-                    </button>
+                    <a href="#contact"
+                        class="px-8 py-3 border border-gray-700 text-white rounded font-medium hover:border-gray-500 transition-colors">
+                        Contact Me
+                    </a>
                 </div>
-
-                <!-- Phone & Clearance Tag -->
-                <div class="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-slate-400">
-                    <span class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-cyan-400"></i> 864-614-9829</span>
-                    <span>•</span>
-                    <span class="flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5 text-cyan-400"></i> btm12.com</span>
-                    <span>•</span>
-                    <span class="text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Secret Security Clearance</span>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="py-8 px-6 border-t border-slate-900 text-center font-mono text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-                <a href="https://github.com/baileym12" target="_blank" class="hover:text-cyan-400 transition-colors">GitHub</a>
-                <a href="https://linkedin.com/in/baileym12" target="_blank" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
-                <a href="resume.pdf" target="_blank" class="hover:text-cyan-400 transition-colors">Resume PDF</a>
-            </div>
-            <div>
-                Designed & Built by <span class="text-slate-300">Bailey Masters</span> © 2026
             </div>
         </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-cyber-muted">
+            <i data-feather="arrow-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-cyber-gray/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6 flex items-center">
+                        <span class="text-blue-500 font-mono mr-4">01.</span> About Me
+                    </h2>
+                    <div class="space-y-4 text-cyber-muted leading-relaxed">
+                        <p>
+                            I am a Software Developer at <span class="text-blue-400 font-semibold">Naval Information Warfare Center Atlantic</span> and a Master of Science in Computer Science student at <span class="text-blue-400 font-semibold">Georgia Institute of Technology</span> (GPA: 4.0) specializing in Computing Systems.
+                        </p>
+                        <p>
+                            I graduated with Honors in Computer Science (Minor in Cybersecurity) from <span class="text-blue-400 font-semibold">Clemson University</span> (GPA: 4.0). My background spans full-lifecycle secure software engineering, embedded systems security, automotive communication protocols, and AI-powered code modernization tooling.
+                        </p>
+                        <p>
+                            I hold an active <span class="text-emerald-400 font-medium">Secret Security Clearance</span> and thrive in high-integrity software engineering environments that require rigorous security standards and scientific engineering methods.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative group">
+                    <div
+                        class="relative z-10 bg-cyber-gray p-1 rounded-lg border border-gray-800 transform transition-transform group-hover:-translate-y-2 group-hover:-translate-x-2 duration-300">
+                        <!-- Placeholder for a profile image or a terminal graphic -->
+                        <div class="bg-black rounded p-6 font-mono text-sm text-green-400 h-auto shadow-2xl">
+                            <div class="flex gap-2 mb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <p class="mb-2"><span class="text-blue-400">bailey@terminal</span>:<span
+                                    class="text-blue-300">~</span>$ cat profile.json</p>
+                            <p class="text-gray-300">{</p>
+                            <p class="pl-4 text-gray-300">"name": "Bailey Masters",</p>
+                            <p class="pl-4 text-gray-300">"role": "Software Developer",</p>
+                            <p class="pl-4 text-gray-300">"organization": "NIWC Atlantic",</p>
+                            <p class="pl-4 text-gray-300">"clearance": "Secret Clearance",</p>
+                            <p class="pl-4 text-gray-300">"education": [</p>
+                            <p class="pl-8 text-gray-300">"Georgia Tech - M.S. CS (4.0 GPA)",</p>
+                            <p class="pl-8 text-gray-300">"Clemson University - B.S. CS Honors (4.0 GPA)"</p>
+                            <p class="pl-4 text-gray-300">],</p>
+                            <p class="pl-4 text-gray-300">"interests": [</p>
+                            <p class="pl-8 text-gray-300">"Computing Systems",</p>
+                            <p class="pl-8 text-gray-300">"Software Assurance",</p>
+                            <p class="pl-8 text-gray-300">"Automotive & Embedded Security"</p>
+                            <p class="pl-4 text-gray-300">]</p>
+                            <p class="text-gray-300">}</p>
+                            <p class="mt-2 animate-pulse">_</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute inset-0 border-2 border-blue-500/30 rounded-lg transform translate-x-4 translate-y-4 -z-10 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="text-blue-500 font-mono mr-4">02.</span> Experience
+            </h2>
+
+            <div class="space-y-12 border-l-2 border-gray-800 ml-3 pl-8 relative">
+                <!-- Item 1 (Current Role) -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-4 border-black bg-blue-500 group-hover:scale-125 transition-transform">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-white">Software Developer</h3>
+                        <span class="font-mono text-sm text-blue-400">June 2026 — Present</span>
+                    </div>
+                    <h4 class="text-lg text-gray-400 mb-4">Naval Information Warfare Center Atlantic · Charleston, SC</h4>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <li>Engineered and sustained robust software throughout the full development lifecycle, applying scientific methods, software assurance, and secure coding best practices.</li>
+                        <li>Authored and evaluated technical documentation, driving the development of requirement, configuration, and engineering support plans.</li>
+                        <li>Collaborated as a core technical team member, executing end-to-end software engineering projects and maintaining clear communication with internal and external stakeholders to deliver effective technical solutions.</li>
+                    </ul>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-4 border-black bg-gray-600 group-hover:bg-blue-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-white">Automotive Security Undergraduate Research Assistant</h3>
+                        <span class="font-mono text-sm text-blue-400">Aug 2025 — Dec 2025</span>
+                    </div>
+                    <h4 class="text-lg text-gray-400 mb-4">TigerSec Laboratory · Clemson, SC</h4>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <li>Modified, reviewed, and validated embedded C code implementing automotive communication protocols to ensure reliable ECU functionality and system performance.</li>
+                        <li>Developed a custom C implementation of the SOME/IP network protocol for the Zonal Architecture Testbed (ZAT), adapted from the Python someipy library for embedded use.</li>
+                        <li>Assisted in developing a React-based front-end dashboard that enables real-time interaction and visualization of ZAT network traffic and test results via RESTful APIs.</li>
+                    </ul>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-4 border-black bg-gray-600 group-hover:bg-blue-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-white">Software Engineering Capstone Intern</h3>
+                        <span class="font-mono text-sm text-blue-400">Aug 2025 — Dec 2025</span>
+                    </div>
+                    <h4 class="text-lg text-gray-400 mb-4">Michelin · Greenville, SC</h4>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <li>Engineered custom code migration pipeline to convert COBOL to Java using multiple LLM-powered backend agents, benchmarking AWS Transform for cost, accuracy, and automation improvements.</li>
+                        <li>Collaborated with Michelin engineers to align migration tooling with real-world automotive software needs, presenting findings at weekly reviews.</li>
+                        <li>Implemented React frontend pages and connected them to the FastAPI backend through RESTful endpoints enabling real-time communication between the user interface and AI agents.</li>
+                    </ul>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-4 border-black bg-gray-600 group-hover:bg-blue-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-white">Cybersecurity Intern</h3>
+                        <span class="font-mono text-sm text-blue-400">June 2025 — Aug 2025</span>
+                    </div>
+                    <h4 class="text-lg text-gray-400 mb-4">Pharmaceutical Associates Inc. · Greenville, SC</h4>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <li>Enhanced cybersecurity posture by monitoring SIEM alerts, documenting incident response procedures, and maintaining an accurate IT asset inventory for risk assessment and audit readiness.</li>
+                        <li>Developed comprehensive cybersecurity policies and procedures by leveraging NIST frameworks (CSF, SP 800-53) to align organizational security practices with industry standards.</li>
+                        <li>Performed infrastructure maintenance, including patch management, vulnerability remediation, and automated data backups, ensuring system integrity and compliance with security best practices.</li>
+                    </ul>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-4 border-black bg-gray-600 group-hover:bg-blue-500 transition-colors">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-xl font-bold text-white">Software Development Teaching Assistant</h3>
+                        <span class="font-mono text-sm text-blue-400">Jan 2025 — Aug 2025</span>
+                    </div>
+                    <h4 class="text-lg text-gray-400 mb-4">Clemson University · Clemson, SC</h4>
+                    <ul class="list-disc list-outside ml-4 space-y-2 text-gray-400 text-sm leading-relaxed">
+                        <li>Facilitated weekly office hours and provided one-on-one support to 100+ students, improving their understanding of Java programming concepts, debugging techniques, and IDE usage.</li>
+                        <li>Evaluated 30+ team-based Java projects assessing industry best practices, SOLID principles, JUnit test coverage, and Git collaboration workflows.</li>
+                        <li>Provided actionable feedback on design patterns and anti-patterns, increasing code reuse in subsequent projects.</li>
+                    </ul>
+                </div>       </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-cyber-gray/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="text-blue-500 font-mono mr-4">03.</span> Education
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 font-mono text-xs rounded">Master of Science</span>
+                            <span class="font-mono text-sm text-blue-400">Expected 2029</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Georgia Institute of Technology</h3>
+                        <p class="text-blue-400 font-mono text-sm mb-4">M.S. in Computer Science</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Specialization in <span class="text-white font-medium">Computing Systems</span>.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 flex justify-between items-center font-mono text-sm">
+                        <span class="text-gray-500">Cumulative GPA</span>
+                        <span class="text-emerald-400 font-bold">4.0 / 4.0</span>
+                    </div>
+                </div>
+
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 font-mono text-xs rounded">Bachelor of Science</span>
+                            <span class="font-mono text-sm text-blue-400">May 2026</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Clemson University</h3>
+                        <p class="text-blue-400 font-mono text-sm mb-4">B.S. in Computer Science (Honors College)</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Minor in <span class="text-white font-medium">Cybersecurity</span>.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 flex justify-between items-center font-mono text-sm">
+                        <span class="text-gray-500">Cumulative GPA</span>
+                        <span class="text-emerald-400 font-bold">4.0 / 4.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="text-blue-500 font-mono mr-4">04.</span> Featured Projects
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Project 1 -->
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-blue-500">
+                            <i data-feather="shield" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/baileym12/threat-detection-lab" target="_blank"
+                                class="text-gray-400 hover:text-white transition-colors">
+                                <i data-feather="github" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Threat Detection Lab</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">
+                        A comprehensive SOC environment combining Wazuh SIEM, Suricata IDS, and Sysmon telemetry.
+                        Designed to prototype detection engineering workflows and analyze attack patterns in a
+                        controlled setting.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs text-blue-400">
+                        <span>Wazuh</span>
+                        <span>Suricata</span>
+                        <span>Sysmon</span>
+                        <span>Kali Linux</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-blue-500">
+                            <i data-feather="server" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/baileym12/corporate-attack-lab" target="_blank"
+                                class="text-gray-400 hover:text-white transition-colors">
+                                <i data-feather="github" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Corporate Attack Lab</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">
+                        Enterprise-scale capture the flag simulating multi-stage intrusions. Features scenarios for
+                        credential exposure, binary exploits, privilege escalation, and backup encryption weaknesses.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs text-blue-400">
+                        <span>Penetration Testing</span>
+                        <span>Active Directory</span>
+                        <span>Binary Analysis</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-blue-500">
+                            <i data-feather="lock" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/baileym12/python-credential-manager" target="_blank"
+                                class="text-gray-400 hover:text-white transition-colors">
+                                <i data-feather="github" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Python Credential Manager</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">
+                        CLI vault for API keys with AES-backed encryption. Implements secret rotation policies,
+                        compliance-oriented audit logging, and secure environment segmentation.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs text-blue-400">
+                        <span>Python</span>
+                        <span>Cryptography</span>
+                        <span>CLI</span>
+                        <span>Security Compliance</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-cyber-dark rounded-lg p-8 card-hover flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-blue-500">
+                            <i data-feather="code" class="w-10 h-10"></i>
+                        </div>
+                        <div class="flex space-x-4">
+                            <!-- Link to LinkedIn or Resume since it's a work project -->
+                            <a href="https://www.linkedin.com/in/baileym12/" target="_blank"
+                                class="text-gray-400 hover:text-white transition-colors">
+                                <i data-feather="external-link" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">COBOL-to-Java Migration</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">
+                        LLM-assisted modernization tooling engineered with Michelin. Translates legacy automotive
+                        codebases and benchmarks AWS Transforms for accuracy and cost efficiency.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs text-blue-400">
+                        <span>FastAPI</span>
+                        <span>React</span>
+                        <span>LLMs</span>
+                        <span>AWS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-cyber-gray/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="text-blue-500 font-mono mr-4">05.</span> Technical Skills
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Category 1 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2">Languages</h3>
+                    <ul class="space-y-2 font-mono text-sm text-gray-400">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Python</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> C / C++</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Java</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Bash / PowerShell</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> SQL</li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2">Development & Cloud</h3>
+                    <ul class="space-y-2 font-mono text-sm text-gray-400">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> FastAPI / Flask / Spring Boot</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> React / Tailwind / Node.js</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Docker / Podman / Kubernetes</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> AWS Cloud</li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white border-b border-gray-800 pb-2">Cybersecurity Stack</h3>
+                    <ul class="space-y-2 font-mono text-sm text-gray-400">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Splunk / Elastic Stack</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Wireshark / Nmap</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Burp Suite / Nessus</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">▹</span> Metasploit / Snort / Scapy</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 text-center">
+        <div class="max-w-2xl mx-auto px-6">
+            <p class="text-blue-500 font-mono mb-4">06. What's Next?</p>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Get In Touch</h2>
+            <p class="text-gray-400 text-lg mb-10">
+                I'm currently looking for new opportunities in cybersecurity and software engineering. Whether you have
+                a question or just want to say hi, I'll try my best to get back to you!
+            </p>
+            <a href="mailto:bailey.masters13@gmail.com"
+                class="inline-block px-8 py-4 border border-blue-500 text-blue-500 rounded hover:bg-blue-500/10 transition-colors font-mono">
+                Say Hello
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-sm text-gray-600 font-mono">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://github.com/baileym12" class="hover:text-blue-500 transition-colors"><i
+                    data-feather="github" class="w-4 h-4"></i></a>
+            <a href="https://linkedin.com/in/baileym12" class="hover:text-blue-500 transition-colors"><i
+                    data-feather="linkedin" class="w-4 h-4"></i></a>
+        </div>
+        <p>Designed & Built by Bailey Masters</p>
     </footer>
 
-    <!-- INTERACTIVE TERMINAL MODAL OVERLAY -->
-    <div id="terminal-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="w-full max-w-3xl glass-panel rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-            <!-- Terminal Header -->
-            <div class="flex items-center justify-between px-6 py-4 bg-slate-900/90 border-b border-slate-800">
-                <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-red-500 cursor-pointer" onclick="toggleTerminalModal()"></span>
-                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                    <span class="font-mono text-xs text-slate-400 ml-2">bailey@btm12-terminal:~</span>
-                </div>
-                <button onclick="toggleTerminalModal()" class="text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Terminal Output Log -->
-            <div id="terminal-output" class="p-6 font-mono text-xs space-y-3 overflow-y-auto flex-grow text-slate-300 bg-slate-950/90">
-                <div class="text-cyan-400">Welcome to Bailey Masters' Interactive Shell v2.6.0</div>
-                <div class="text-slate-400">Type <span class="text-amber-300">help</span> to view available commands. Click shortcut chips below for quick actions.</div>
-                <div class="flex flex-wrap gap-2 pt-2" id="cli-shortcuts">
-                    <button onclick="runCommand('clearance')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 hover:bg-cyan-500/20 text-[11px]">clearance</button>
-                    <button onclick="runCommand('experience')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 hover:bg-cyan-500/20 text-[11px]">experience</button>
-                    <button onclick="runCommand('education')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 hover:bg-cyan-500/20 text-[11px]">education</button>
-                    <button onclick="runCommand('skills')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 hover:bg-cyan-500/20 text-[11px]">skills</button>
-                    <button onclick="runCommand('contact')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 hover:bg-cyan-500/20 text-[11px]">contact</button>
-                </div>
-            </div>
-
-            <!-- Terminal Input Row -->
-            <form onsubmit="handleTerminalSubmit(event)" class="flex items-center gap-2 px-6 py-3 bg-slate-900 border-t border-slate-800">
-                <span class="font-mono text-xs text-cyan-400">$</span>
-                <input type="text" id="terminal-input" autocomplete="off" placeholder="Enter command (e.g. help, clearance, experience)..." class="w-full bg-transparent font-mono text-xs text-white focus:outline-none placeholder-slate-600">
-                <button type="submit" class="font-mono text-xs text-cyan-400 px-3 py-1 bg-slate-800 rounded hover:bg-cyan-500/20">RUN</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-8 right-8 z-50 px-5 py-3 rounded-xl glass-panel border border-cyan-500/50 text-cyan-300 font-mono text-xs flex items-center gap-2 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toast-msg">Notification</span>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        // Initialize Feather Icons
+        feather.replace();
 
-        // Register GSAP ScrollTrigger
+        // GSAP Animations
         gsap.registerPlugin(ScrollTrigger);
 
-        // Scroll Progress Bar
-        window.addEventListener('scroll', () => {
-            const winScroll = document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById('scroll-progress').style.width = scrolled + '%';
-
-            // Navbar backdrop change on scroll
-            const navbar = document.getElementById('navbar');
-            if (winScroll > 50) {
-                navbar.classList.add('py-2');
-                navbar.classList.remove('py-4');
-            } else {
-                navbar.classList.add('py-4');
-                navbar.classList.remove('py-2');
-            }
-        });
-
-        // Custom Magnetic Cursor Logic
-        const cursor = document.getElementById('custom-cursor');
-        const cursorDot = document.getElementById('custom-cursor-dot');
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorDot.style.left = mouseX + 'px';
-            cursorDot.style.top = mouseY + 'px';
-        });
-
-        function animateCursor() {
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
-            cursor.style.left = cursorX + 'px';
-            cursor.style.top = cursorY + 'px';
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        // Cursor scale effect on clickable elements
-        const hoverTargets = document.querySelectorAll('a, button, input, .glass-panel-hover');
-        hoverTargets.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.style.width = '50px';
-                cursor.style.height = '50px';
-                cursor.style.borderColor = 'rgba(6, 182, 212, 0.9)';
-                cursor.style.backgroundColor = 'rgba(6, 182, 212, 0.05)';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.style.width = '32px';
-                cursor.style.height = '32px';
-                cursor.style.borderColor = 'rgba(6, 182, 212, 0.6)';
-                cursor.style.backgroundColor = 'transparent';
-            });
-        });
-
-        // Hero Entrance Animations
-        gsap.from('.hero-anim', {
-            y: 40,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.15,
-            ease: 'power3.out'
-        });
-
-        // Section Trigger Animations
+        // Animate Sections on Scroll
         const sections = document.querySelectorAll('section');
-        sections.forEach(sec => {
-            gsap.from(sec.children, {
-                scrollTrigger: {
-                    trigger: sec,
-                    start: 'top 80%',
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power2.out'
-            });
+        sections.forEach(section => {
+            gsap.fromTo(section.children,
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.2,
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                    }
+                }
+            );
         });
 
-        // Skill Filtering Logic
-        function filterSkills(category) {
-            const tabs = document.querySelectorAll('.skill-tab');
-            tabs.forEach(t => {
-                t.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold');
-                t.classList.add('glass-panel', 'text-slate-300');
-            });
-            event.target.classList.remove('glass-panel', 'text-slate-300');
-            event.target.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold');
-
-            const cards = document.querySelectorAll('.skill-card');
-            cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        // Copy Email to Clipboard
-        function copyEmailToClipboard() {
-            navigator.clipboard.writeText('bailey.masters13@gmail.com').then(() => {
-                showToast('Copied email to clipboard!');
-            });
-        }
-
-        // Toast Notification System
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            toastMsg.textContent = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
-            }, 3000);
-        }
-
-        // Interactive Terminal Modal Toggle
-        function toggleTerminalModal() {
-            const modal = document.getElementById('terminal-modal');
-            modal.classList.toggle('hidden');
-            modal.classList.toggle('flex');
-            if (!modal.classList.contains('hidden')) {
-                document.getElementById('terminal-input').focus();
-            }
-        }
-
-        // Terminal Command Processor
-        function handleTerminalSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('terminal-input');
-            const cmd = input.value.trim().toLowerCase();
-            if (cmd) {
-                runCommand(cmd);
-                input.value = '';
-            }
-        }
-
-        function runCommand(cmd) {
-            const out = document.getElementById('terminal-output');
-            const cmdLine = document.createElement('div');
-            cmdLine.className = 'text-cyan-400 pt-2';
-            cmdLine.textContent = `$ ${cmd}`;
-            out.appendChild(cmdLine);
-
-            const resLine = document.createElement('div');
-            resLine.className = 'pl-3 text-slate-300';
-
-            switch (cmd) {
-                case 'help':
-                    resLine.innerHTML = `Available commands:<br>
-                    - <span class="text-amber-300">clearance</span>: Display Security Clearance details<br>
-                    - <span class="text-amber-300">experience</span>: View current & past work roles<br>
-                    - <span class="text-amber-300">education</span>: View academic degrees & GPA<br>
-                    - <span class="text-amber-300">skills</span>: Output complete technical stack<br>
-                    - <span class="text-amber-300">contact</span>: Show email & phone info<br>
-                    - <span class="text-amber-300">clear</span>: Clear terminal console`;
-                    break;
-                case 'clearance':
-                    resLine.innerHTML = `<span class="text-emerald-400 font-bold">U.S. Department of Defense Secret Security Clearance</span> (Active)`;
-                    break;
-                case 'experience':
-                    resLine.innerHTML = `1. Software Developer @ NIWC Atlantic (June 2026 - Present)<br>
-                    2. Automotive Security Research Assistant @ TigerSec Lab (Aug 2025 - Dec 2025)<br>
-                    3. Software Engineering Capstone Intern @ Michelin (Aug 2025 - Dec 2025)<br>
-                    4. Cybersecurity Intern @ Pharmaceutical Associates (June 2025 - Aug 2025)<br>
-                    5. Software Dev Teaching Assistant @ Clemson Univ (Jan 2025 - Aug 2025)`;
-                    break;
-                case 'education':
-                    resLine.innerHTML = `- Georgia Tech: MS in CS (Computing Systems), Expected 2029 [GPA: 4.0]<br>
-                    - Clemson Honors College: BS in CS, Minor in Cybersecurity, May 2026 [GPA: 4.0]`;
-                    break;
-                case 'skills':
-                    resLine.innerHTML = `Languages: Python, C, C++, Java, Bash, SQL, PowerShell<br>
-                    Security: Splunk, Elastic Stack, Wireshark, Nmap, Burp Suite, Nessus, Metasploit, Snort, Scapy<br>
-                    Dev/DevOps: FastAPI, React, Spring Boot, Docker, Podman, Kubernetes, AWS`;
-                    break;
-                case 'contact':
-                    resLine.innerHTML = `Email: bailey.masters13@gmail.com | Phone: 864-614-9829 | Web: btm12.com`;
-                    break;
-                case 'clear':
-                    out.innerHTML = '';
-                    return;
-                default:
-                    resLine.innerHTML = `<span class="text-red-400">Command not recognized: '${cmd}'. Type 'help' for options.</span>`;
-            }
-            out.appendChild(resLine);
-            out.scrollTop = out.scrollHeight;
-        }
-
-        // WebGL Three.js Ambient Particle Grid
-        function initWebGL() {
+        // Three.js Background - Network Nodes
+        const initThreeJS = () => {
             const container = document.getElementById('canvas-container');
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 7;
-
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
             const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(renderer.domElement);
 
-            // Particles Geometry
-            const particleCount = 120;
+            // Particles
             const geometry = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-            const velocities = [];
+            const count = 100;
+            const positions = new Float32Array(count * 3);
 
-            for (let i = 0; i < particleCount * 3; i += 3) {
-                positions[i] = (Math.random() - 0.5) * 16;
-                positions[i + 1] = (Math.random() - 0.5) * 16;
-                positions[i + 2] = (Math.random() - 0.5) * 10;
-                velocities.push({
-                    x: (Math.random() - 0.5) * 0.003,
-                    y: (Math.random() - 0.5) * 0.003,
-                    z: (Math.random() - 0.5) * 0.003
-                });
+            for (let i = 0; i < count * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 20;
             }
+
             geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
             const material = new THREE.PointsMaterial({
-                size: 0.06,
-                color: 0x06b6d4,
+                size: 0.05,
+                color: 0x3b82f6,
                 transparent: true,
-                opacity: 0.75
+                opacity: 0.8
             });
-            const particleSystem = new THREE.Points(geometry, material);
-            scene.add(particleSystem);
 
-            // Line segments for network nodes
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Lines
             const lineMaterial = new THREE.LineBasicMaterial({
-                color: 0x38bdf8,
+                color: 0x3b82f6,
                 transparent: true,
                 opacity: 0.15
             });
-            let lineSegments = new THREE.LineSegments(new THREE.BufferGeometry(), lineMaterial);
-            scene.add(lineSegments);
 
-            let bgMouseX = 0, bgMouseY = 0;
-            window.addEventListener('mousemove', (e) => {
-                bgMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-                bgMouseY = -(e.clientY / window.innerHeight - 0.5) * 2;
+            camera.position.z = 5;
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = event.clientX / window.innerWidth - 0.5;
+                mouseY = event.clientY / window.innerHeight - 0.5;
             });
 
-            function animateWebGL() {
-                requestAnimationFrame(animateWebGL);
+            const animate = () => {
+                requestAnimationFrame(animate);
 
-                const posArray = particleSystem.geometry.attributes.position.array;
-                for (let i = 0; i < particleCount; i++) {
-                    posArray[i * 3] += velocities[i].x;
-                    posArray[i * 3 + 1] += velocities[i].y;
-                    posArray[i * 3 + 2] += velocities[i].z;
+                particles.rotation.x += 0.0005;
+                particles.rotation.y += 0.0005;
 
-                    if (Math.abs(posArray[i * 3]) > 8) velocities[i].x *= -1;
-                    if (Math.abs(posArray[i * 3 + 1]) > 8) velocities[i].y *= -1;
-                    if (Math.abs(posArray[i * 3 + 2]) > 5) velocities[i].z *= -1;
-                }
-                particleSystem.geometry.attributes.position.needsUpdate = true;
+                // Gentle camera movement based on mouse
+                camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 2 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
 
-                // Connect particles close to each other
+                // Dynamic lines connecting close particles
+                // Note: Recreating geometry every frame is heavy, but fine for low particle count
+                const particlePositions = particles.geometry.attributes.position.array;
                 const linePositions = [];
-                for (let i = 0; i < particleCount; i++) {
-                    for (let j = i + 1; j < particleCount; j++) {
-                        const dx = posArray[i * 3] - posArray[j * 3];
-                        const dy = posArray[i * 3 + 1] - posArray[j * 3 + 1];
-                        const dz = posArray[i * 3 + 2] - posArray[j * 3 + 2];
-                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-                        if (dist < 2.5) {
-                            linePositions.push(posArray[i * 3], posArray[i * 3 + 1], posArray[i * 3 + 2]);
-                            linePositions.push(posArray[j * 3], posArray[j * 3 + 1], posArray[j * 3 + 2]);
+
+                // Simple distance check (optimization: only check subset or use spatial partition in real app)
+                for (let i = 0; i < count; i++) {
+                    for (let j = i + 1; j < count; j++) {
+                        const x1 = particlePositions[i * 3];
+                        const y1 = particlePositions[i * 3 + 1];
+                        const z1 = particlePositions[i * 3 + 2];
+
+                        const x2 = particlePositions[j * 3];
+                        const y2 = particlePositions[j * 3 + 1];
+                        const z2 = particlePositions[j * 3 + 2];
+
+                        const dist = Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2) + Math.pow(z1 - z2, 2));
+
+                        if (dist < 3) {
+                            linePositions.push(x1, y1, z1);
+                            linePositions.push(x2, y2, z2);
                         }
                     }
                 }
-                lineSegments.geometry.dispose();
-                lineSegments.geometry = new THREE.BufferGeometry();
-                lineSegments.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
 
-                camera.position.x += (bgMouseX * 0.5 - camera.position.x) * 0.05;
-                camera.position.y += (bgMouseY * 0.5 - camera.position.y) * 0.05;
-                camera.lookAt(scene.position);
+                const lineGeometry = new THREE.BufferGeometry();
+                lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+
+                const oldLines = scene.getObjectByName('lines');
+                if (oldLines) scene.remove(oldLines);
+
+                const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+                lines.name = 'lines';
+                lines.rotation.x = particles.rotation.x;
+                lines.rotation.y = particles.rotation.y;
+                scene.add(lines);
 
                 renderer.render(scene, camera);
-            }
-            animateWebGL();
+            };
+
+            animate();
 
             window.addEventListener('resize', () => {
                 camera.aspect = window.innerWidth / window.innerHeight;
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth, window.innerHeight);
             });
-        }
-        initWebGL();
+        };
+
+        initThreeJS();
     </script>
 </body>
+
 </html>
