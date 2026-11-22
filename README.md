@@ -10,7 +10,7 @@ This repository hosts the static files for my personal portfolio, showcasing my 
 
 
 ## Tech Stack
-* **HTML/CSS**
+* **HTML/CSS/JS** (single static page, no build step or dependencies)
 * **GitHub Pages** (Hosting)
 
 
