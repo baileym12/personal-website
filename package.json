@@ -1,0 +1,32 @@
+{
+  "name": "btm12",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run fallback && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "fallback": "tsx scripts/gen-fallback.ts",
+    "og": "npm run fallback && tsx scripts/og.ts",
+    "shots": "tsx scripts/shots.ts",
+    "check:fallback": "tsx scripts/fallback-check.ts",
+    "check:perf": "tsx scripts/perf.ts",
+    "check:interact": "tsx scripts/interact.ts",
+    "icon": "tsx scripts/gen-icon.ts",
+    "banner": "npm run fallback && tsx scripts/linkedin-banner.ts"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "lil-gui": "^0.21.0",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
